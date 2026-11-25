@@ -28,6 +28,10 @@ return [
     // Where the owner tops up their MudahCloud AI credit (the AI assistant runs on it).
     'ai_topup_url' => env('MUDAHCLOUD_AI_URL', 'https://mudahcloud.com/ai'),
 
+    // Sites allowed to show this one in a frame, besides itself: MudahCloud's template previews
+    // open demoweb.mudah.cloud inside mudahcloud.com. Space-separated origins.
+    'frame_ancestors' => array_values(array_filter(explode(' ', (string) env('FRAME_ANCESTORS', 'https://mudahcloud.com https://www.mudahcloud.com')))),
+
     // The owner's time zone: blog post dates are shown and scheduled in it.
     'timezone' => env('SITE_TIMEZONE', 'Asia/Jakarta'),
 

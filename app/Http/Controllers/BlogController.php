@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\SiteVisit;
 use App\Sections\SamplePosts;
 use App\Support\SampleSite;
+use App\Support\ShareImage;
 use App\Support\Site;
 use App\Support\Themes;
 use Illuminate\Database\Eloquent\Builder;
@@ -24,6 +25,8 @@ use Illuminate\View\View;
 class BlogController extends Controller
 {
     private const PER_PAGE = 9;
+
+    private const FEED_SIZE = 20;
 
     public function index(Request $request, Site $site): View|Response
     {
@@ -111,8 +114,22 @@ class BlogController extends Controller
             'older' => $older,
             'related' => $related,
             'ogType' => 'article',
-            'ogImage' => $post->coverUrl(),
+            'ogImage' => $post->coverUrl() ?? ShareImage::url($post, $site),
         ]);
+    }
+
+    /**
+     * The newest live posts as RSS, for feed readers and services that share new posts by themselves.
+     */
+    public function feed(Site $site): Response
+    {
+        $posts = Post::query()->published()->latestFirst()->limit(self::FEED_SIZE)->get();
+
+        return response()->view('site.blog.feed', [
+            'site' => $site,
+            'blogTitle' => self::blogTitle($site),
+            'posts' => $posts,
+        ])->header('Content-Type', 'application/rss+xml; charset=UTF-8');
     }
 
     public static function blogTitle(Site $site): string

@@ -1,6 +1,7 @@
 @extends('site.layout')
 
 @push('head')
+    <link rel="alternate" type="application/rss+xml" title="{{ $blogTitle }} | {{ $site->get('site_name') }}" href="{{ route('blog.feed') }}">
     @if ($posts->currentPage() > 1 || $category !== '')
         <meta name="robots" content="noindex, follow">
     @endif

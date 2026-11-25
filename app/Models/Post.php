@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Support\PageCache;
 use App\Support\RichText;
+use App\Support\ShareImage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -38,7 +39,10 @@ class Post extends Model
     {
         // The menu link and the "Berita terbaru" sections show posts.
         static::saved(fn () => PageCache::flush());
-        static::deleted(fn () => PageCache::flush());
+        static::deleted(function (Post $post) {
+            PageCache::flush();
+            ShareImage::forget($post);
+        });
     }
 
     public const DRAFT = 'draft';

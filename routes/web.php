@@ -82,6 +82,7 @@ Route::get('robots.txt', [SiteController::class, 'robots']);
 Route::post('kirim-pesan', [SiteController::class, 'contact'])->middleware('throttle:5,10')->name('contact.send');
 Route::post('klik-wa', [SiteController::class, 'whatsappClick'])->middleware('throttle:10,1')->withoutMiddleware(ValidateCsrfToken::class)->name('stats.whatsapp');
 Route::get('blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('blog/feed.xml', [BlogController::class, 'feed'])->name('blog.feed');
 Route::get('blog/{slug}', [BlogController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('blog.show');
 Route::get('/', [SiteController::class, 'show'])->name('home');
 Route::get('{slug}', [SiteController::class, 'show'])->where('slug', '[a-z0-9-]+')->name('page');

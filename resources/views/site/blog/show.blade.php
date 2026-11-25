@@ -10,7 +10,7 @@
         'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $post->url()],
         'headline' => \Illuminate\Support\Str::limit($post->title, 110, ''),
         'description' => $post->meta_description ?: $post->summary(160),
-        'image' => $post->coverUrl() ? [$post->coverUrl()] : null,
+        'image' => $ogImage ? [$ogImage] : null,
         'datePublished' => ($post->published_at ?? $post->created_at)?->toAtomString(),
         'dateModified' => ($post->updated_at ?? $post->published_at)?->toAtomString(),
         'articleSection' => $post->category,
@@ -22,10 +22,11 @@
 @endphp
 
 @push('head')
-    @if ($post->coverUrl())
-        <meta property="og:image" content="{{ $post->coverUrl() }}">
+    @if ($ogImage)
+        <meta property="og:image" content="{{ $ogImage }}">
         <meta name="twitter:card" content="summary_large_image">
     @endif
+    <link rel="alternate" type="application/rss+xml" title="{{ $blogTitle }} | {{ $site->get('site_name') }}" href="{{ route('blog.feed') }}">
     <meta property="article:published_time" content="{{ $post->published_at?->toAtomString() }}">
     <meta property="article:modified_time" content="{{ $post->updated_at?->toAtomString() }}">
     @if ($post->category)
