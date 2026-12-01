@@ -56,9 +56,8 @@ class PagesTest extends TestCase
 
     public function test_the_instagram_section_embeds_the_profile_from_the_site_settings()
     {
-        $page = Page::query()->create(['title' => 'Beranda', 'slug' => 'beranda', 'is_home' => true, 'published' => true, 'sections' => [
-            SectionTypes::clean(['type' => 'instagram', 'data' => ['title' => 'Update terbaru']]),
-        ]]);
+        $page = Page::query()->where('is_home', true)->firstOrFail();
+        $page->update(['sections' => [SectionTypes::clean(['type' => 'instagram', 'data' => ['title' => 'Update terbaru']])]]);
 
         // Without a profile there is nothing to embed.
         $this->get('/')->assertOk()->assertDontSee('instagram-media', false);
