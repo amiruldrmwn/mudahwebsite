@@ -4683,10 +4683,6 @@
     mask-image: linear-gradient(90deg, #000 0%, #000 45%, transparent 85%);
 }
 
-.theme-kontraktor .kontraktor-hero-rule {
-    background: linear-gradient(90deg, var(--brand) 0%, var(--brand) 30%, transparent 30%);
-}
-
 .theme-kontraktor .kontraktor-cta {
     box-shadow: 0 12px 30px -10px color-mix(in oklab, var(--brand) 70%, transparent);
     @apply px-7 py-3.5;

@@ -23,5 +23,4 @@
             </div>
         @endif
     </div>
-    <div class="kontraktor-hero-rule absolute inset-x-0 bottom-0 h-1"></div>
 </section>
