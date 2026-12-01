@@ -5,6 +5,6 @@
             @include('site.partials.menu', ['class' => 'font-semibold'])
             <a href="{{ $site->whatsappUrl('Halo, saya mau booking cuci mobil') ?: url('/kontak') }}" class="btn px-5! py-2.5! text-sm whitespace-nowrap">Booking Cuci</a>
         </nav>
-        <span class="text-white">@include('site.partials.mobile-menu')</span>
+        <span class="text-white md:hidden">@include('site.partials.mobile-menu')</span>
     </div>
 </header>

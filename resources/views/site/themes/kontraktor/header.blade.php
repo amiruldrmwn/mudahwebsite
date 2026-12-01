@@ -5,6 +5,6 @@
             @include('site.partials.menu', ['class' => 'font-medium text-white/80 hover:text-white'])
             <a href="{{ url('/kontak') }}" class="btn px-5! py-2.5! text-sm whitespace-nowrap">Survei Gratis</a>
         </nav>
-        <span class="text-white">@include('site.partials.mobile-menu')</span>
+        <span class="text-white md:hidden">@include('site.partials.mobile-menu')</span>
     </div>
 </header>

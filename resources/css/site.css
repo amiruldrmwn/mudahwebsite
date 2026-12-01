@@ -9049,3 +9049,14 @@
         gap: 0.7rem;
     }
 }
+
+/* The small-screen menu opens a light panel inside dark headers, whose theme rules colour every
+   menu link white: links in the panel keep the panel's own colours. */
+.mobile-menu-panel .nav-link {
+    color: var(--ink) !important;
+}
+
+.mobile-menu-panel .nav-link:hover,
+.mobile-menu-panel .nav-link[aria-current='page'] {
+    color: var(--brand) !important;
+}

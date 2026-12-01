@@ -4,6 +4,6 @@
         <nav class="hidden items-center gap-6 md:flex">
             @include('site.partials.menu', ['class' => 'text-sm font-semibold text-white/85 hover:text-white'])
         </nav>
-        <span class="text-white">@include('site.partials.mobile-menu')</span>
+        <span class="text-white md:hidden">@include('site.partials.mobile-menu')</span>
     </div>
 </header>

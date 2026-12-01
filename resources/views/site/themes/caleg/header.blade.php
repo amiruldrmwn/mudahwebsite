@@ -5,6 +5,6 @@
             @include('site.partials.menu', ['class' => 'text-sm font-bold tracking-wide uppercase'])
             <a href="{{ url('/relawan') }}" class="btn px-5! py-2.5! text-sm whitespace-nowrap">Jadi Relawan</a>
         </nav>
-        <span class="text-white">@include('site.partials.mobile-menu')</span>
+        <span class="text-white md:hidden">@include('site.partials.mobile-menu')</span>
     </div>
 </header>
