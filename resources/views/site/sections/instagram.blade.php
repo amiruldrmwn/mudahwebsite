@@ -19,6 +19,15 @@
         </div>
     </section>
     @once
-        <script async src="https://www.instagram.com/embed.js"></script>
+        {{-- Instagram's script and styles weigh megabytes: fetched only when the feed is scrolled near. --}}
+        <script>
+            (() => {
+                const load = () => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); };
+                const feed = document.querySelector('.instagram-media');
+                if (! feed || ! ('IntersectionObserver' in window)) return load();
+                const watch = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { watch.disconnect(); load(); } }, { rootMargin: '600px 0px' });
+                watch.observe(feed);
+            })();
+        </script>
     @endonce
 @endif
