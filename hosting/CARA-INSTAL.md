@@ -34,6 +34,10 @@ Di cPanel → *Cron Jobs*, tambahkan cron setiap menit (sesuaikan path folder da
 
 Cron ini membuat versi kecil dari foto yang tidak diupload lewat editor, supaya website tetap ringan.
 
+## Supaya website cepat
+
+Di cPanel → *MultiPHP INI Editor*, pilih domain website, lalu nyalakan **zlib.output_compression**. Halaman jadi terkirim terkompresi (sekitar 5 kali lebih kecil). Kompresi CSS/JS dan cache browser sudah diatur oleh file `.htaccess` di folder `public`.
+
 ## Setelah mengubah `.env`
 
 Pengaturan disimpan di cache. Setelah mengubah `.env`, isi lagi `SETUP_TOKEN`, buka `setup.php?token=...` sekali, lalu kosongkan lagi tokennya. Semua langkah setup aman diulang.
