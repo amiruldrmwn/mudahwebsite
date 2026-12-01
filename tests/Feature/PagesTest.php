@@ -54,6 +54,25 @@ class PagesTest extends TestCase
         $this->get('/')->assertOk()->assertSee('kontraktor-card', false)->assertSee('3 bln')->assertSee('Garansi pemeliharaan');
     }
 
+    public function test_the_instagram_section_embeds_the_profile_from_the_site_settings()
+    {
+        $page = Page::query()->create(['title' => 'Beranda', 'slug' => 'beranda', 'is_home' => true, 'published' => true, 'sections' => [
+            SectionTypes::clean(['type' => 'instagram', 'data' => ['title' => 'Update terbaru']]),
+        ]]);
+
+        // Without a profile there is nothing to embed.
+        $this->get('/')->assertOk()->assertDontSee('instagram-media', false);
+
+        app(Site::class)->put(['social_instagram' => 'https://www.instagram.com/mimarsinan.co.id/']);
+        $this->get('/')->assertOk()->assertSee('Update terbaru')
+            ->assertSee('data-instgrm-permalink="https://www.instagram.com/mimarsinan.co.id/', false)
+            ->assertSee('https://www.instagram.com/embed.js', false);
+
+        // A post link is not a profile.
+        $page->update(['sections' => [SectionTypes::clean(['type' => 'instagram', 'data' => ['profile_url' => 'https://www.instagram.com/p/abc123/']])]]);
+        $this->get('/')->assertOk()->assertDontSee('instagram-media', false);
+    }
+
     public function test_home_slug_and_drafts_are_not_public()
     {
         $this->get('/beranda')->assertNotFound();

@@ -277,6 +277,15 @@ class SectionTypes
                     ]],
                 ],
             ],
+            'instagram' => [
+                'label' => 'Feed Instagram',
+                'description' => 'Profil Instagram dengan post terbarunya (embed resmi Instagram), ikut terbarui setiap ada post baru.',
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Judul', 'max' => 150],
+                    'subtitle' => ['type' => 'textarea', 'label' => 'Subjudul', 'max' => 300],
+                    'profile_url' => ['type' => 'url', 'label' => 'Link profil Instagram (kosong = dari Pengaturan Situs)', 'max' => 255],
+                ],
+            ],
             'faq' => [
                 'label' => 'Tanya Jawab (FAQ)',
                 'description' => 'Pertanyaan yang sering diajukan beserta jawabannya.',
