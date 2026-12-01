@@ -112,7 +112,7 @@ class StructuredData
                 : null,
             'sameAs' => array_values(array_filter(array_map(
                 fn (string $key) => $site->get($key),
-                ['social_instagram', 'social_facebook', 'social_linkedin', 'social_youtube', 'social_tiktok', 'social_x'],
+                ['social_instagram', 'social_facebook', 'social_linkedin', 'social_youtube', 'social_tiktok', 'social_threads', 'social_x'],
             ))),
         ];
 

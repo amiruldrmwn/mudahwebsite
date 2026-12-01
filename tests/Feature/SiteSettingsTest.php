@@ -53,6 +53,16 @@ class SiteSettingsTest extends TestCase
         $this->assertSame(['instagram' => 'https://instagram.com/maju'], $site->socials());
     }
 
+    public function test_a_threads_link_is_saved_and_shown_with_the_other_socials()
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('site.update'), $this->valid(['social_threads' => 'https://www.threads.net/@maju']))
+            ->assertRedirect(route('site.edit'));
+
+        $this->assertSame(['instagram' => 'https://instagram.com/maju', 'threads' => 'https://www.threads.net/@maju'], app(Site::class)->socials());
+        $this->assertStringContainsString('>Threads</a>', view('site.partials.socials', ['site' => app(Site::class)])->render());
+    }
+
     public function test_logo_is_uploaded_replaced_and_removed()
     {
         Storage::fake('public');

@@ -72,6 +72,7 @@ class SiteSettingsRequest extends FormRequest
             'social_linkedin' => $url,
             'social_youtube' => $url,
             'social_tiktok' => $url,
+            'social_threads' => $url,
             'social_x' => $url,
             'footer_text' => ['nullable', 'string', 'max:500'],
         ];
@@ -102,6 +103,7 @@ class SiteSettingsRequest extends FormRequest
             'social_linkedin' => 'link LinkedIn',
             'social_youtube' => 'link YouTube',
             'social_tiktok' => 'link TikTok',
+            'social_threads' => 'link Threads',
             'social_x' => 'link X',
             'whatsapp' => 'nomor WhatsApp',
             'address' => 'alamat',

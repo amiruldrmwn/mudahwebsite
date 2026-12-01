@@ -58,6 +58,7 @@ type Settings = {
     social_linkedin: string;
     social_youtube: string;
     social_tiktok: string;
+    social_threads: string;
     social_x: string;
     footer_text: string;
 };
@@ -130,6 +131,7 @@ const form = useForm<SettingsForm>({
     social_linkedin: s.social_linkedin ?? '',
     social_youtube: s.social_youtube ?? '',
     social_tiktok: s.social_tiktok ?? '',
+    social_threads: s.social_threads ?? '',
     social_x: s.social_x ?? '',
     footer_text: s.footer_text ?? '',
 });
@@ -159,6 +161,11 @@ const socials = [
         key: 'social_tiktok',
         label: 'TikTok',
         example: 'https://tiktok.com/@perusahaan',
+    },
+    {
+        key: 'social_threads',
+        label: 'Threads',
+        example: 'https://threads.net/@perusahaan',
     },
     {
         key: 'social_x',

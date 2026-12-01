@@ -52,6 +52,7 @@ class Site
         'social_linkedin' => '',
         'social_youtube' => '',
         'social_tiktok' => '',
+        'social_threads' => '',
         'social_x' => '',
         'footer_text' => '',
         // The blog (/blog): its name, and whether the menu links to it once a post is published.
@@ -128,7 +129,7 @@ class Site
         'color_biolink2' => null,
     ];
 
-    public const SOCIALS = ['instagram', 'facebook', 'linkedin', 'youtube', 'tiktok', 'x'];
+    public const SOCIALS = ['instagram', 'facebook', 'linkedin', 'youtube', 'tiktok', 'threads', 'x'];
 
     /** @var array<string, mixed>|null */
     private ?array $values = null;
