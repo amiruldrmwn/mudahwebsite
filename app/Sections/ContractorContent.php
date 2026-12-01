@@ -47,6 +47,7 @@ class ContractorContent
                     'button_label' => 'Survei Gratis', 'button_url' => '/kontak',
                     'button2_label' => 'Lihat Proyek', 'button2_url' => '/proyek',
                     'image' => 'demo/kontraktor-hero.jpg',
+                    'badge_value' => '10', 'badge_label' => 'Tahun garansi struktur bangunan',
                 ]],
                 ['type' => 'stats', 'data' => ['items' => [
                     ['value' => '180+', 'label' => 'Proyek selesai'],

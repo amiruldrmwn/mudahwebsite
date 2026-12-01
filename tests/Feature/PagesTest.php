@@ -38,6 +38,22 @@ class PagesTest extends TestCase
         }
     }
 
+    public function test_the_kontraktor_photo_card_shows_only_what_the_owner_wrote()
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('hero.jpg', 'x');
+        app(Site::class)->put(['theme' => 'kontraktor']);
+        $page = Page::query()->create(['title' => 'Beranda', 'slug' => 'beranda', 'is_home' => true, 'published' => true, 'sections' => [
+            SectionTypes::clean(['type' => 'hero', 'data' => ['title' => 'Bangun rumah', 'image' => 'hero.jpg']]),
+        ]]);
+
+        $this->get('/')->assertOk()->assertDontSee('kontraktor-card', false);
+
+        $page->update(['sections' => [SectionTypes::clean(['type' => 'hero', 'data' => ['title' => 'Bangun rumah', 'image' => 'hero.jpg', 'badge_value' => '3 bln', 'badge_label' => 'Garansi pemeliharaan']])]]);
+
+        $this->get('/')->assertOk()->assertSee('kontraktor-card', false)->assertSee('3 bln')->assertSee('Garansi pemeliharaan');
+    }
+
     public function test_home_slug_and_drafts_are_not_public()
     {
         $this->get('/beranda')->assertNotFound();
