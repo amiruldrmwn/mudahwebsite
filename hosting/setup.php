@@ -113,6 +113,11 @@ if (! preg_match('/^APP_KEY=\S+/m', $env)) {
 $run('migrate', ['--force' => true]) || stop("\nThe database is not ready. Check the DB_ lines in .env.");
 $run('cache:clear');
 $run('compro:ensure-admin');
+
+// ensure-admin only warns when ADMIN_PASSWORD is empty; without an account nobody can sign in.
+if (! App\Models\User::query()->exists()) {
+    line('[failed] No admin account yet. Fill ADMIN_EMAIL and ADMIN_PASSWORD in .env, then open this page again.');
+}
 $run('compro:install-content');
 
 // Uploaded photos are served from public/storage, a link to storage/app/public.
