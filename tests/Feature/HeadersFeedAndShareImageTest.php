@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\Page;
 use App\Models\Post;
 use App\Sections\DefaultContent;
+use App\Sections\SectionTypes;
 use App\Support\ShareImage;
 use App\Support\Site;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -76,6 +78,26 @@ class HeadersFeedAndShareImageTest extends TestCase
         $this->assertStringContainsString('href="'.url('kontak').'"', $body);
 
         $this->get('/blog')->assertSee(route('blog.feed'), false);
+    }
+
+    public function test_a_page_is_shared_with_a_card_of_its_photo_and_headline()
+    {
+        Storage::fake('public');
+        $photo = imagecreatetruecolor(1600, 900);
+        ob_start();
+        imagejpeg($photo);
+        Storage::disk('public')->put('foto/proyek.jpg', (string) ob_get_clean());
+        $page = Page::query()->where('is_home', true)->firstOrFail();
+        $page->update(['sections' => [SectionTypes::clean(['type' => 'hero', 'data' => ['title' => 'Bangun rumah *tepat waktu*', 'image' => 'foto/proyek.jpg']])]]);
+
+        $html = (string) $this->get('/')->assertOk()->getContent();
+        preg_match('#<meta property="og:image" content="([^"]+)"#', $html, $m);
+        $this->assertStringContainsString('/storage/share/page-'.$page->id.'-', $m[1] ?? '');
+        $this->assertStringContainsString('<meta name="twitter:card" content="summary_large_image">', $html);
+
+        $files = Storage::disk('public')->files('share');
+        $size = getimagesizefromstring((string) Storage::disk('public')->get($files[0]));
+        $this->assertSame([ShareImage::WIDTH, ShareImage::HEIGHT], [$size[0] ?? 0, $size[1] ?? 0]);
     }
 
     public function test_a_post_without_a_cover_is_shared_with_a_card_of_its_title()

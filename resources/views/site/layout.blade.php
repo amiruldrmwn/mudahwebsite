@@ -23,7 +23,15 @@
     @endif
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:site_name" content="{{ $site->get('site_name') }}">
-    @if ($site->url('logo') && ! isset($sampleLogo) && empty($ogImage))
+    {{-- A page shares its own card (photo, logo, headline); a post sets $ogImage itself. --}}
+    @php($pageCard = empty($ogImage) && ! isset($sampleLogo) && ($page ?? null) instanceof \App\Models\Page ? \App\Support\ShareImage::page($page, $site) : null)
+    @if ($pageCard)
+        <meta property="og:image" content="{{ $pageCard }}">
+        <meta property="og:image:width" content="{{ \App\Support\ShareImage::WIDTH }}">
+        <meta property="og:image:height" content="{{ \App\Support\ShareImage::HEIGHT }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="{{ $pageCard }}">
+    @elseif ($site->url('logo') && ! isset($sampleLogo) && empty($ogImage))
         <meta property="og:image" content="{{ $site->url('logo') }}">
     @endif
     {{-- The site's favicon, else its own uploaded logo, else the MudahCloud mark (always in template demos). --}}
