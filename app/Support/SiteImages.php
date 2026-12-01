@@ -32,7 +32,8 @@ class SiteImages
 
             // A phone picks a smaller copy (ImageSizes); the widths say how wide the image shows.
             if (! preg_match('/\ssrcset=/i', $tag) && preg_match('#\ssrc="[^"]*/storage/((?:demo|'.Media::DIR.')/[^"/?]+)"#i', $tag, $src) && ($srcset = ImageSizes::srcset($src[1]))) {
-                $tag = self::attr($tag, 'srcset="'.e($srcset).'" sizes="100vw"');
+                // A section that knows how wide its photo shows says so in sizes; else full width.
+                $tag = self::attr($tag, 'srcset="'.e($srcset).'"'.(preg_match('/\ssizes=/i', $tag) ? '' : ' sizes="100vw"'));
             }
 
             if (preg_match('/\salt=""/i', $tag) && preg_match('#\ssrc="[^"]*/storage/('.Media::DIR.'/[^"/?]+)"#i', $tag, $src)) {

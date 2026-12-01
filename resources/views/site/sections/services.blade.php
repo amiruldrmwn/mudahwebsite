@@ -10,7 +10,7 @@
             @foreach ($d['items'] as $item)
                 @if ($site->image($item['image']))
                     <div class="card card-media flex flex-col overflow-hidden p-0!">
-                        <img src="{{ $site->image($item['image']) }}" alt="{{ $item['title'] }}" class="aspect-[16/10] w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
+                        <img sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" src="{{ $site->image($item['image']) }}" alt="{{ $item['title'] }}" class="aspect-[16/10] w-full object-cover transition duration-500 hover:scale-105" loading="lazy">
                         <div class="flex-1 p-6">
                             <h3 class="text-xl font-semibold">{{ $item['title'] }}</h3>
                             @include('site.partials.card-text', ['text' => $item['text']])

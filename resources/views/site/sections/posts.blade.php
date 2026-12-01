@@ -10,7 +10,7 @@
             @foreach ($d['items'] as $item)
                 <article class="card post-card flex flex-col overflow-hidden p-0!">
                     @if ($site->image($item['image']))
-                        <div class="overflow-hidden"><img src="{{ $site->image($item['image']) }}" alt="{{ $item['title'] }}" class="aspect-[16/10] w-full object-cover transition duration-500 hover:scale-105" loading="lazy"></div>
+                        <div class="overflow-hidden"><img sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" src="{{ $site->image($item['image']) }}" alt="{{ $item['title'] }}" class="aspect-[16/10] w-full object-cover transition duration-500 hover:scale-105" loading="lazy"></div>
                     @endif
                     <div class="flex flex-1 flex-col p-6">
                         @if ($item['category'] || $item['date'])

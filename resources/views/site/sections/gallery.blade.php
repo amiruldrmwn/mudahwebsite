@@ -5,7 +5,7 @@
             @foreach ($d['items'] as $item)
                 @if ($site->image($item['image']))
                     <figure>
-                        <img src="{{ $site->image($item['image']) }}" alt="{{ $item['caption'] }}" class="aspect-square w-full object-cover" style="border-radius: var(--radius)" loading="lazy">
+                        <img sizes="(min-width: 768px) 360px, 50vw" src="{{ $site->image($item['image']) }}" alt="{{ $item['caption'] }}" class="aspect-square w-full object-cover" style="border-radius: var(--radius)" loading="lazy">
                         @if ($item['caption'])<figcaption class="muted mt-2 text-sm">{{ $item['caption'] }}</figcaption>@endif
                     </figure>
                 @endif
