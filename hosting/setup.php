@@ -81,6 +81,12 @@ if ($driver === 'sqlite' && ! preg_match('/^DB_DATABASE=\S/m', $env) && ! is_fil
     line('[ok] database/database.sqlite created');
 }
 
+// A config cached by an earlier run would be loaded instead of the .env edited since, and
+// config:clear later only removes the file, not what this request already loaded.
+foreach (glob("{$base}/bootstrap/cache/{config,routes-v7,events}.php", GLOB_BRACE) ?: [] as $cached) {
+    @unlink($cached);
+}
+
 require "{$base}/vendor/autoload.php";
 $app = require "{$base}/bootstrap/app.php";
 $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
@@ -114,10 +120,21 @@ $run('migrate', ['--force' => true]) || stop("\nThe database is not ready. Check
 $run('cache:clear');
 $run('compro:ensure-admin');
 
-// ensure-admin only warns when ADMIN_PASSWORD is empty; without an account nobody can sign in.
-if (! App\Models\User::query()->exists()) {
-    line('[failed] No admin account yet. Fill ADMIN_EMAIL and ADMIN_PASSWORD in .env, then open this page again.');
+// With ADMIN_PASSWORD filled, the ADMIN_EMAIL account gets that password (or is created), so a
+// forgotten password is reset by filling both and opening this page again.
+$adminEmail = strtolower(trim((string) config('compro.admin.email')));
+$adminPassword = (string) config('compro.admin.password');
+
+if ($adminEmail !== '' && $adminPassword !== '') {
+    $admin = App\Models\User::query()->firstOrNew(['email' => $adminEmail]);
+    $admin->forceFill(['name' => $admin->name ?: (string) config('compro.admin.name'), 'password' => $adminPassword, 'email_verified_at' => $admin->email_verified_at ?? now()])->save();
+    line("[ok] Admin password set for {$adminEmail}");
 }
+
+$admins = App\Models\User::query()->pluck('email')->all();
+line($admins === []
+    ? '[failed] No admin account yet. Fill ADMIN_EMAIL and ADMIN_PASSWORD in .env, then open this page again.'
+    : '     Admin accounts: '.implode(', ', $admins));
 $run('compro:install-content');
 
 // Uploaded photos are served from public/storage, a link to storage/app/public.
@@ -131,4 +148,4 @@ $run('optimize');
 
 line('');
 line('Done. Sign in at '.rtrim((string) config('app.url'), '/').'/admin/login');
-line('Once everything works, empty SETUP_TOKEN in .env so this page cannot be run.');
+line('Once everything works, empty SETUP_TOKEN and ADMIN_PASSWORD in .env.');
