@@ -5,6 +5,6 @@
             @include('site.partials.menu', ['class' => 'font-medium'])
             <a href="{{ url('/kontak') }}" class="btn px-5! py-2.5! text-sm whitespace-nowrap">Survei Gratis</a>
         </nav>
-        <span class="kontraktor-bar-ink md:hidden">@include('site.partials.mobile-menu')</span>
+        <span class="kontraktor-bar-ink md:hidden">@include('site.partials.mobile-menu', ['full' => true, 'cta' => ['Survei Gratis', url('/kontak')]])</span>
     </div>
 </header>
