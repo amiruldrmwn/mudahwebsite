@@ -24,6 +24,8 @@ class Site
         'description' => '',
         'primary_color' => '#2563eb',
         'logo' => null,
+        // Optional light version of the logo for dark backgrounds (dark footers, share images).
+        'logo_dark' => null,
         // Show the site name next to the logo in the header and footer ('no' = logo only).
         'show_name' => 'yes',
         'favicon' => null,

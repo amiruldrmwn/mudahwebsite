@@ -37,6 +37,7 @@ type Settings = {
     description: string;
     primary_color: string;
     logo_url: string | null;
+    logo_dark_url: string | null;
     show_name: string;
     favicon_url: string | null;
     contact_email: string;
@@ -89,13 +90,15 @@ const s = props.settings;
 
 type SettingsForm = Omit<
     Settings,
-    'logo_url' | 'favicon_url' | 'ai_key_set'
+    'logo_url' | 'logo_dark_url' | 'favicon_url' | 'ai_key_set'
 > & {
     ai_api_key: string;
     remove_ai_key: boolean;
     logo: File | null;
     logo_path: string;
     remove_logo: boolean;
+    logo_dark: File | null;
+    remove_logo_dark: boolean;
     favicon: File | null;
     remove_favicon: boolean;
 };
@@ -108,6 +111,8 @@ const form = useForm<SettingsForm>({
     logo: null,
     logo_path: '',
     remove_logo: false,
+    logo_dark: null,
+    remove_logo_dark: false,
     show_name: s.show_name ?? 'yes',
     favicon: null,
     remove_favicon: false,
@@ -309,6 +314,7 @@ function submit(): void {
             form.reset(
                 'logo',
                 'logo_path',
+                'logo_dark',
                 'favicon',
                 'ai_api_key',
                 'remove_ai_key',
@@ -490,6 +496,17 @@ function submit(): void {
                                 hint="Ikon kecil di tab browser. PNG persegi, maks 512 KB."
                             />
                             <InputError :message="form.errors.favicon" />
+                        </div>
+                        <div class="grid gap-2">
+                            <Label>Logo untuk latar gelap (opsional)</Label>
+                            <ImageUpload
+                                v-model:file="form.logo_dark"
+                                v-model:removed="form.remove_logo_dark"
+                                :current-url="s.logo_dark_url"
+                                accept="image/png,image/webp,image/svg+xml"
+                                hint="Versi logo bertulisan terang. Dipakai di footer gelap dan gambar saat link dibagikan."
+                            />
+                            <InputError :message="form.errors.logo_dark" />
                         </div>
                     </div>
                 </CardContent>

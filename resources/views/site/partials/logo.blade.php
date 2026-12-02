@@ -1,6 +1,7 @@
 @php
     // Template demos always show the template's own sample logo and name, never the site's.
-    $logo = isset($sampleLogo) ? $sampleLogo : $site->get('logo');
+    // On a dark background the light version of the logo is used when the owner uploaded one.
+    $logo = isset($sampleLogo) ? $sampleLogo : ((($onDark ?? false) && $site->get('logo_dark')) ? $site->get('logo_dark') : $site->get('logo'));
     $showName = isset($sampleLogo) || $site->get('show_name') !== 'no';
 @endphp
 <a href="{{ url('/') }}" class="flex items-center gap-3 {{ $class ?? '' }}">
@@ -451,7 +452,7 @@
             @if (($tagline ?? false) && $site->get('tagline'))<span class="muted truncate text-xs">{{ $site->get('tagline') }}</span>@endif
         </span>
     @elseif ($logo)
-        <img src="{{ $site->image($logo) }}" alt="{{ $site->get('site_name') }}" class="h-10 w-auto max-w-[180px] object-contain">
+        <img src="{{ $site->image($logo) }}" alt="{{ $site->get('site_name') }}" class="{{ $imgClass ?? 'h-10 max-w-[180px]' }} w-auto object-contain">
         @if ($showName)<span class="text-lg leading-tight font-bold" style="font-family: var(--font-head)">{{ $site->get('site_name') }}</span>@endif
     @else
         <span class="text-lg font-bold" style="font-family: var(--font-head)">{{ $site->get('site_name') }}</span>

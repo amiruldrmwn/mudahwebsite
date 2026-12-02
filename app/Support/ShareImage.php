@@ -57,7 +57,8 @@ class ShareImage
         $headline = trim((string) (($first['title'] ?? '') ?: $page->title));
         $subtitle = Str::limit(trim((string) ($first['subtitle'] ?? '')), 120);
         $photo = self::photo($page) ?? ($page->is_home ? null : self::photo(Page::query()->where('is_home', true)->first()));
-        $logo = (string) $site->get('logo');
+        // The card is dark, so the light logo goes first.
+        $logo = (string) ($site->get('logo_dark') ?: $site->get('logo'));
         $brand = self::rgb((string) $site->get('primary_color')) ?? [37, 99, 235];
         $name = (string) $site->get('site_name');
 

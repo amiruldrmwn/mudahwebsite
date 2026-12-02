@@ -24,6 +24,7 @@ class SiteSettingsController extends Controller
                 ...collect($site->all())->except('ai_api_key')->all(),
                 'ai_key_set' => $site->aiApiKey() !== null,
                 'logo_url' => $site->url('logo'),
+                'logo_dark_url' => $site->url('logo_dark'),
                 'favicon_url' => $site->url('favicon'),
             ],
             'sitemapUrl' => route('sitemap'),
@@ -36,17 +37,17 @@ class SiteSettingsController extends Controller
     public function update(SiteSettingsRequest $request, Site $site, Media $media): RedirectResponse
     {
         $values = collect($request->validated())
-            ->except(['logo', 'favicon', 'logo_path', 'remove_logo', 'remove_favicon', 'ai_api_key', 'remove_ai_key'])
+            ->except(['logo', 'logo_dark', 'favicon', 'logo_path', 'remove_logo', 'remove_logo_dark', 'remove_favicon', 'ai_api_key', 'remove_ai_key'])
             ->map(fn ($value) => $value ?? '')
             ->all();
 
-        foreach (['logo', 'favicon'] as $file) {
+        foreach (['logo', 'logo_dark', 'favicon'] as $file) {
             $old = $site->get($file);
             $picked = $file === 'logo' ? (string) $request->input('logo_path') : '';
 
             if ($request->hasFile($file)) {
                 // A logo is shown at most a few hundred pixels wide; a favicon as a small icon.
-                $values[$file] = $media->store($request->file($file), 'site', $file === 'logo' ? 1024 : 512, $file, webp: false);
+                $values[$file] = $media->store($request->file($file), 'site', $file === 'favicon' ? 512 : 1024, $file, webp: false);
             } elseif ($picked !== '' && $media->isLibraryPath($picked)) {
                 $values[$file] = $picked;
             } elseif ($request->boolean("remove_{$file}")) {

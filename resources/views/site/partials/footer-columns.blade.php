@@ -3,7 +3,7 @@
 <footer @class(['text-white/70' => $dark, 'muted' => ! $dark]) style="background: {{ $bg ?? '#111' }}">
     <div class="site-container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div class="lg:col-span-2">
-            <span @class(['text-white' => $dark])>@include('site.partials.logo')</span>
+            <span @class(['text-white' => $dark])>@include('site.partials.logo', ['onDark' => $dark])</span>
             @if ($site->get('footer_text'))<p class="mt-4 max-w-md text-sm leading-relaxed">{{ $site->get('footer_text') }}</p>@endif
             @if ($site->get('address'))<p class="mt-3 max-w-md text-sm leading-relaxed">{!! nl2br(e($site->get('address'))) !!}</p>@endif
         </div>

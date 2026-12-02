@@ -82,6 +82,27 @@ class SiteSettingsTest extends TestCase
         Storage::disk('public')->assertMissing($second);
     }
 
+    public function test_the_dark_logo_is_shown_on_dark_footers_only()
+    {
+        Storage::fake('public');
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('site.update'), $this->valid([
+            'logo' => UploadedFile::fake()->image('logo.png'),
+            'logo_dark' => UploadedFile::fake()->image('logo-terang.png'),
+        ]));
+        $site = app(Site::class);
+        $light = $site->image($site->get('logo'));
+        $dark = $site->image($site->get('logo_dark'));
+
+        $footer = fn (bool $isDark) => view('site.partials.footer-columns', ['site' => $site, 'theme' => 'kontraktor', 'dark' => $isDark])->render();
+        $this->assertStringContainsString($dark, $footer(true));
+        $this->assertStringContainsString($light, $footer(false));
+
+        $this->actingAs($user)->post(route('site.update'), $this->valid(['remove_logo_dark' => true]));
+        $this->assertNull(app(Site::class)->get('logo_dark'));
+    }
+
     public function test_invalid_values_are_rejected()
     {
         $this->actingAs(User::factory()->create())
