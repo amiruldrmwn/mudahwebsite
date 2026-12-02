@@ -31,9 +31,11 @@ class SectionTypes
                     'button2_label' => ['type' => 'text', 'label' => 'Teks tombol kedua', 'max' => 40],
                     'button2_url' => ['type' => 'url', 'label' => 'Link tombol kedua', 'max' => 255],
                     'image' => ['type' => 'image', 'label' => 'Gambar'],
-                    // A small card on the photo in some templates (Kontraktor): hidden while empty.
-                    'badge_value' => ['type' => 'text', 'label' => 'Kartu di foto: angka (opsional, mis. 10)', 'max' => 12],
-                    'badge_label' => ['type' => 'text', 'label' => 'Kartu di foto: keterangan (mis. Tahun garansi struktur)', 'max' => 60],
+                    // Key numbers on the photo in some templates (Kontraktor): hidden while empty.
+                    'badges' => ['type' => 'items', 'label' => 'Angka di foto (opsional)', 'max_items' => 3, 'fields' => [
+                        'value' => ['type' => 'text', 'label' => 'Angka (mis. 15+)', 'max' => 12, 'required' => true],
+                        'label' => ['type' => 'text', 'label' => 'Keterangan (mis. Tahun pengalaman)', 'max' => 60, 'required' => true],
+                    ]],
                 ],
             ],
             'page_header' => [

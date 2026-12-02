@@ -49,9 +49,9 @@ class PagesTest extends TestCase
 
         $this->get('/')->assertOk()->assertDontSee('kontraktor-card', false);
 
-        $page->update(['sections' => [SectionTypes::clean(['type' => 'hero', 'data' => ['title' => 'Bangun rumah', 'image' => 'hero.jpg', 'badge_value' => '3 bln', 'badge_label' => 'Garansi pemeliharaan']])]]);
+        $page->update(['sections' => [SectionTypes::clean(['type' => 'hero', 'data' => ['title' => 'Bangun rumah', 'image' => 'hero.jpg', 'badges' => [['value' => '15+', 'label' => 'Tahun pengalaman'], ['value' => '3 bln', 'label' => 'Garansi pemeliharaan']]]])]]);
 
-        $this->get('/')->assertOk()->assertSee('kontraktor-card', false)->assertSee('3 bln')->assertSee('Garansi pemeliharaan');
+        $this->get('/')->assertOk()->assertSee('kontraktor-card', false)->assertSee('15+')->assertSee('3 bln')->assertSee('Garansi pemeliharaan');
     }
 
     public function test_the_instagram_section_embeds_the_profile_from_the_site_settings()

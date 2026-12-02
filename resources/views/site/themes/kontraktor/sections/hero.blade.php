@@ -1,8 +1,8 @@
 @php($title = preg_replace('/\*(.+?)\*/', '<em>$1</em>', e($d['title'])))
 @php($photo = $site->image($d['image']))
-@php($badge = ($d['badge_value'] ?? '') !== '' || ($d['badge_label'] ?? '') !== '')
+@php($badges = array_values(array_filter($d['badges'] ?? [], fn ($b) => ($b['value'] ?? '') !== '' || ($b['label'] ?? '') !== '')))
 {{-- The project photo fills the section under a dark shade and the blueprint grid; the optional
-     card (badge fields) floats on the photo side. --}}
+     key numbers sit in a glass card under the buttons. --}}
 <section id="{{ $sectionId }}" class="kontraktor-hero relative isolate overflow-hidden">
     @if ($photo)
         <img src="{{ $photo }}" alt="" class="kontraktor-hero-photo absolute inset-0 -z-30 size-full object-cover" fetchpriority="high">
@@ -16,11 +16,15 @@
             @if ($d['subtitle'])<p class="mt-7 max-w-xl text-lg leading-relaxed text-slate-200/90">{{ $d['subtitle'] }}</p>@endif
             @include('site.partials.hero-buttons', ['primary' => 'kontraktor-cta', 'secondary' => 'kontraktor-ghost'])
         </div>
-        @if ($badge)
-            <div class="kontraktor-card mt-12 lg:absolute lg:right-6 lg:bottom-24 lg:mt-0">
-                @if (($d['badge_value'] ?? '') !== '')<span class="kontraktor-card-num">{{ $d['badge_value'] }}</span>@endif
-                <strong class="block max-w-44 text-sm leading-snug text-white">{{ $d['badge_label'] ?? '' }}</strong>
-            </div>
+        @if ($badges)
+            <dl class="kontraktor-card kontraktor-stats mt-12" style="--n: {{ count($badges) }}">
+                @foreach ($badges as $b)
+                    <div class="kontraktor-stat">
+                        <dt class="kontraktor-card-num">{{ $b['value'] ?? '' }}</dt>
+                        <dd class="mt-2 text-sm leading-snug text-white/90">{{ $b['label'] ?? '' }}</dd>
+                    </div>
+                @endforeach
+            </dl>
         @endif
     </div>
 </section>

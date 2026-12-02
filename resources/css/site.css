@@ -4752,6 +4752,27 @@
     @apply text-4xl leading-none font-bold;
 }
 
+.theme-kontraktor .kontraktor-stats {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    align-items: start;
+    gap: 0;
+    max-width: 40rem;
+    @apply px-0 py-5;
+}
+
+.theme-kontraktor .kontraktor-stat {
+    @apply px-4 sm:px-6;
+}
+
+.theme-kontraktor .kontraktor-stat + .kontraktor-stat {
+    border-left: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.theme-kontraktor .kontraktor-stats .kontraktor-card-num {
+    @apply text-3xl sm:text-4xl;
+}
+
 .theme-kontraktor .btn {
     @apply font-semibold;
 }
