@@ -34,7 +34,7 @@
     @elseif ($site->url('logo') && ! isset($sampleLogo) && empty($ogImage))
         <meta property="og:image" content="{{ $site->url('logo') }}">
     @endif
-    {{-- The site's favicon, else its own uploaded logo, else the MudahCloud mark (always in template demos). --}}
+    {{-- The site's favicon, else its own uploaded logo, else the Flaz Cloud mark (always in template demos). --}}
     @if (isset($sampleLogo))
         <link rel="icon" href="/favicon.ico" sizes="any">
     @elseif ($site->url('favicon'))

@@ -332,7 +332,7 @@ function remove(page: PageRow): void {
                 v-else-if="!aiEnabled"
                 class="rounded-xl border border-dashed p-4 text-sm text-muted-foreground"
             >
-                Asisten AI belum aktif. Isi API key MudahCloud AI di
+                Asisten AI belum aktif. Isi API key Flaz AI di
                 <a
                     :href="`${editSite.url()}#ai`"
                     class="font-medium text-primary underline"

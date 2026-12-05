@@ -85,7 +85,7 @@ const siteName = String(usePage().props.name ?? '');
 
             <Button
                 type="submit"
-                class="mt-2 w-full bg-[#2766f5] text-white hover:bg-[#1f55d6]"
+                class="mt-2 w-full bg-[#2563eb] text-white hover:bg-[#1f55d6]"
                 :tabindex="4"
                 :disabled="processing"
                 data-test="login-button"

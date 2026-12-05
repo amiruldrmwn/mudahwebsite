@@ -35,11 +35,11 @@ class EnsureAdminTest extends TestCase
 
     public function test_email_defaults_to_the_site_host()
     {
-        config(['app.url' => 'https://pt-maju.mudah.site', 'compro.admin.email' => null, 'compro.admin.password' => 'secret-pass']);
+        config(['app.url' => 'https://pt-maju.solv.id', 'compro.admin.email' => null, 'compro.admin.password' => 'secret-pass']);
 
         $this->artisan('compro:ensure-admin')->assertSuccessful();
 
-        $this->assertSame('admin@pt-maju.mudah.site', User::sole()->email);
+        $this->assertSame('admin@pt-maju.solv.id', User::sole()->email);
     }
 
     public function test_public_signup_is_not_available()

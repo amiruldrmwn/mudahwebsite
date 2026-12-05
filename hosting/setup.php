@@ -42,7 +42,7 @@ if (! hash_equals($token, (string) ($_GET['token'] ?? ''))) {
     stop('Wrong or missing token.', 403);
 }
 
-line('Mudah Website setup');
+line('Website Instan setup');
 line('');
 
 // Requirements.

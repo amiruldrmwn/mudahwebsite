@@ -767,14 +767,14 @@ function submit(): void {
                     >
                     <CardDescription>
                         Asisten AI membantu menulis isi halaman memakai
-                        MudahCloud AI. Biaya diambil dari kredit AI akun
-                        MudahCloud Anda.
+                        Flaz AI. Biaya diambil dari kredit AI akun
+                        Flaz Cloud Anda.
                     </CardDescription>
                 </CardHeader>
                 <CardContent class="grid gap-6">
                     <AiCreditNotice />
                     <div class="grid gap-2">
-                        <Label for="ai_api_key">API key MudahCloud AI</Label>
+                        <Label for="ai_api_key">API key Flaz AI</Label>
                         <Input
                             id="ai_api_key"
                             v-model="form.ai_api_key"
@@ -784,11 +784,11 @@ function submit(): void {
                             :placeholder="
                                 s.ai_key_set
                                     ? 'Tersimpan. Isi untuk mengganti'
-                                    : 'Tempel API key dari dashboard MudahCloud'
+                                    : 'Tempel API key dari dashboard Flaz Cloud'
                             "
                         />
                         <p class="text-xs text-muted-foreground">
-                            Buat API key di dashboard MudahCloud, menu AI. Key
+                            Buat API key di dashboard Flaz Cloud, menu AI. Key
                             disimpan terenkripsi dan tidak pernah ditampilkan
                             lagi.
                         </p>
@@ -879,7 +879,7 @@ function submit(): void {
                             >. Pilih salah satu di atas untuk menggantinya.
                         </p>
                         <p class="text-xs text-muted-foreground">
-                            Biaya dipotong dari saldo AI MudahCloud. Standar
+                            Biaya dipotong dari saldo AI Flaz Cloud. Standar
                             sudah cukup untuk kebanyakan website.
                         </p>
                         <InputError :message="form.errors.ai_model" />

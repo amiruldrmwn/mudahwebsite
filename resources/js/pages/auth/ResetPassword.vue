@@ -64,7 +64,7 @@ defineProps<{ token: string; email: string; action: string }>();
 
         <Button
             type="submit"
-            class="w-full bg-[#2766f5] text-white hover:bg-[#1f55d6]"
+            class="w-full bg-[#2563eb] text-white hover:bg-[#1f55d6]"
             :disabled="processing"
             data-test="reset-password-button"
         >

@@ -110,7 +110,7 @@ class SiteSettingsTest extends TestCase
             ->assertSessionHasErrors(['site_name', 'primary_color', 'social_facebook']);
     }
 
-    public function test_the_favicon_falls_back_to_the_uploaded_logo_then_the_mudahcloud_mark()
+    public function test_the_favicon_falls_back_to_the_uploaded_logo_then_the_flaz_mark()
     {
         $site = app(Site::class);
         DefaultContent::install('PT Uji');
@@ -126,7 +126,7 @@ class SiteSettingsTest extends TestCase
 
     public function test_ai_key_is_saved_encrypted_and_never_sent_back()
     {
-        Http::fake(['ai.mudahcloud.com/v1/models' => Http::response(['data' => [
+        Http::fake(['ai.flaz.id/v1/models' => Http::response(['data' => [
             ['id' => 'deepseek-v4-flash', 'owned_by' => 'deepseek', 'mode' => 'chat', 'context_length' => 1000000, 'pricing' => ['prompt' => '0.00000036', 'completion' => '0.00000144']],
             ['id' => 'gpt-test', 'owned_by' => 'openai', 'mode' => 'chat', 'context_length' => 128000, 'pricing' => ['prompt' => '0.000001', 'completion' => '0.000002'], 'supports_reasoning' => false, 'supports_vision' => true],
             ['id' => 'embed-x', 'owned_by' => 'openai', 'mode' => 'embedding'],

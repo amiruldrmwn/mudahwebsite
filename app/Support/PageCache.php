@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 /**
  * Finished public pages for visitors, so a busy day (an ad running, a post going viral) doesn't
- * render every section on every visit. Anything the admin or MudahCloud changes starts a new
+ * render every section on every visit. Anything the admin or Flaz Cloud changes starts a new
  * version (FlushPageCache); a new image does too, through its build manifest. The form token is
  * swapped back in for each visitor.
  */
@@ -23,7 +23,7 @@ class PageCache
     private const MINUTES = 10;
 
     /**
-     * The page at this address (with its host: a custom domain and the mudah.cloud one differ
+     * The page at this address (with its host: a custom domain and the solv.id one differ
      * in their links).
      *
      * @param  Closure(): string  $render

@@ -48,7 +48,7 @@ class HeadersFeedAndShareImageTest extends TestCase
             ->assertHeaderMissing('Strict-Transport-Security');
 
         $csp = (string) $response->headers->get('Content-Security-Policy');
-        $this->assertStringContainsString("frame-ancestors 'self' https://mudahcloud.com", $csp);
+        $this->assertStringContainsString("frame-ancestors 'self' https://flaz.id", $csp);
         $this->assertStringContainsString("object-src 'none'", $csp);
         $this->assertStringNotContainsString('script-src', $csp);
 

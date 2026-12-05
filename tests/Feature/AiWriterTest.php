@@ -32,7 +32,7 @@ class AiWriterTest extends TestCase
             $sequence->push(['choices' => [['message' => ['content' => json_encode($json)]]]]);
         }
 
-        Http::fake(['ai.mudahcloud.com/v1/chat/completions' => $sequence]);
+        Http::fake(['ai.flaz.id/v1/chat/completions' => $sequence]);
     }
 
     public function test_a_new_page_is_written_by_ai_with_only_site_photos()

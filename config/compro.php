@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Mudah Website settings that come from the container's environment. On MudahCloud
+ * Website Instan settings that come from the container's environment. On Flaz Cloud
  * these are set by the app template on Easypanel when a customer buys the app.
  */
 return [
@@ -18,19 +18,19 @@ return [
     // owner picks templates in the admin.
     'theme' => env('SITE_THEME'),
 
-    // A demo site (MudahCloud's demoweb.mudah.cloud): visitors browse every template's sample
+    // A demo site (Flaz Cloud's demo.solv.id): visitors browse every template's sample
     // pages with ?tema=<template>, without signing in. Nothing is saved.
     'demo' => (bool) env('DEMO_MODE', false),
 
-    // The key MudahCloud's client area uses to act for the owner (MudahCloudController). Empty: off.
-    'mudahcloud_key' => env('MUDAHCLOUD_KEY'),
+    // The key Flaz Cloud's client area uses to act for the owner (FlazController). Empty: off.
+    'flaz_key' => env('FLAZ_KEY'),
 
-    // Where the owner tops up their MudahCloud AI credit (the AI assistant runs on it).
-    'ai_topup_url' => env('MUDAHCLOUD_AI_URL', 'https://mudahcloud.com/ai'),
+    // Where the owner tops up their Flaz AI credit (the AI assistant runs on it).
+    'ai_topup_url' => env('FLAZ_AI_URL', 'https://flaz.id/ai'),
 
-    // Sites allowed to show this one in a frame, besides itself: MudahCloud's template previews
-    // open demoweb.mudah.cloud inside mudahcloud.com. Space-separated origins.
-    'frame_ancestors' => array_values(array_filter(explode(' ', (string) env('FRAME_ANCESTORS', 'https://mudahcloud.com https://www.mudahcloud.com')))),
+    // Sites allowed to show this one in a frame, besides itself: Flaz Cloud's template previews
+    // open demo.solv.id inside flaz.id. Space-separated origins.
+    'frame_ancestors' => array_values(array_filter(explode(' ', (string) env('FRAME_ANCESTORS', 'https://flaz.id https://www.flaz.id')))),
 
     // The owner's time zone: blog post dates are shown and scheduled in it.
     'timezone' => env('SITE_TIMEZONE', 'Asia/Jakarta'),

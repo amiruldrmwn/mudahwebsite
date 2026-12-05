@@ -182,7 +182,7 @@ const tiles = computed(() => [
     <div class="flex w-full flex-1 flex-col gap-6 p-4 md:p-6">
         <!-- Greeting -->
         <section
-            class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#2163f6] to-[#1747c9] p-6 text-white md:p-8"
+            class="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#2563eb] to-[#1d4ed8] p-6 text-white md:p-8"
         >
             <div
                 class="pointer-events-none absolute inset-0 -z-10"
@@ -227,7 +227,7 @@ const tiles = computed(() => [
                     </button>
                     <Link
                         :href="homeEdit"
-                        class="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-[#2163f6] shadow-lg shadow-black/10 transition-colors hover:bg-white/90"
+                        class="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-[#2563eb] shadow-lg shadow-black/10 transition-colors hover:bg-white/90"
                     >
                         <PencilLine class="size-4" />Edit Beranda
                     </Link>

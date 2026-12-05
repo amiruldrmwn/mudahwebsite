@@ -49,7 +49,7 @@ defineProps<{ status?: string; action: string; loginUrl: string }>();
 
         <Button
             type="submit"
-            class="w-full bg-[#2766f5] text-white hover:bg-[#1f55d6]"
+            class="w-full bg-[#2563eb] text-white hover:bg-[#1f55d6]"
             :disabled="processing"
             data-test="email-reset-link"
         >

@@ -21,12 +21,12 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 /**
- * What MudahCloud's client area does on the owner's behalf: show how the site is doing, switch its
+ * What Flaz Cloud's client area does on the owner's behalf: show how the site is doing, switch its
  * template, set a new admin password and sign the owner in without one. Every call carries the
- * site's own key (MUDAHCLOUD_KEY, set by MudahCloud when it creates the site); without that key
+ * site's own key (FLAZ_KEY, set by Flaz Cloud when it creates the site); without that key
  * this does not exist.
  */
-class MudahCloudController extends Controller
+class FlazController extends Controller
 {
     public function status(Site $site): JsonResponse
     {
@@ -71,7 +71,7 @@ class MudahCloudController extends Controller
     }
 
     /**
-     * The AI assistant's key, made by MudahCloud for the owner ("Connect the AI assistant").
+     * The AI assistant's key, made by Flaz Cloud for the owner ("Connect the AI assistant").
      */
     public function aiKey(Request $request, Site $site): JsonResponse
     {
@@ -98,7 +98,7 @@ class MudahCloudController extends Controller
         $to = (string) $request->input('to', '/admin');
         $user = User::query()->orderBy('id')->firstOrFail();
 
-        return response()->json(['url' => URL::temporarySignedRoute('mudahcloud.enter', now()->addMinutes(2), [
+        return response()->json(['url' => URL::temporarySignedRoute('flaz.enter', now()->addMinutes(2), [
             'user' => $user->id,
             'nonce' => Str::random(40),
             'to' => str_starts_with($to, '/admin') ? $to : '/admin',
@@ -108,7 +108,7 @@ class MudahCloudController extends Controller
     public function enter(Request $request): RedirectResponse
     {
         // Once only: a link copied from history does not sign anyone in again.
-        abort_unless(Cache::add('mudahcloud-enter:'.$request->query('nonce'), true, now()->addMinutes(10)), 403);
+        abort_unless(Cache::add('flaz-enter:'.$request->query('nonce'), true, now()->addMinutes(10)), 403);
 
         Auth::login(User::query()->findOrFail((int) $request->query('user')));
         $request->session()->regenerate();

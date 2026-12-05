@@ -1,4 +1,4 @@
-# Cara instal Mudah Website di hosting
+# Cara instal Website Instan di hosting
 
 Untuk hosting PHP biasa (cPanel, DirectAdmin, Plesk), tanpa Docker dan tanpa terminal.
 
@@ -19,7 +19,7 @@ Untuk hosting PHP biasa (cPanel, DirectAdmin, Plesk), tanpa Docker dan tanpa ter
    - `SETUP_TOKEN`: isi dengan kata acak minimal 16 karakter.
    - Kalau memakai MySQL, ubah ke `DB_CONNECTION=mysql` lalu isi `DB_HOST`, `DB_DATABASE`, `DB_USERNAME` dan `DB_PASSWORD`. Database dan user-nya dibuat di cPanel → *MySQL Databases*.
    - Kalau ingin form kontak mengirim email, isi bagian `MAIL_` dengan akun email dari hosting.
-   - Opsional: `SITE_THEME` untuk template awal, dan `MUDAHCLOUD_KEY` untuk asisten AI.
+   - Opsional: `SITE_THEME` untuk template awal, dan `FLAZ_KEY` untuk asisten AI.
 3. **Jalankan setup:** buka `https://namadomain.com/setup.php?token=ISI_SETUP_TOKEN`. Halaman ini otomatis membuat kunci aplikasi, tabel database, akun admin, halaman contoh dan link folder foto. Setiap baris harus `[ok]`; kalau ada yang `[failed]`, pesannya menjelaskan apa yang perlu diperbaiki.
 4. **Masuk ke admin** di `https://namadomain.com/admin/login`.
 5. **Kosongkan `SETUP_TOKEN`** di `.env` setelah semuanya berjalan, supaya halaman setup tidak bisa dibuka orang lain.

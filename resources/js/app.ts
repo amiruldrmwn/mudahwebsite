@@ -5,8 +5,8 @@ import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
 
-// Admin pages are titled "<page> - Mudah Website", e.g. "PT Maju Login - Mudah Website".
-const appName = 'Mudah Website';
+// Admin pages are titled "<page> - Website Instan", e.g. "PT Maju Login - Website Instan".
+const appName = 'Website Instan';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

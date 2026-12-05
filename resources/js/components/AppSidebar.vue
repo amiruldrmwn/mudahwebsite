@@ -88,7 +88,7 @@ const settingsItems: NavItem[] = [
                 :href="home.url()"
                 target="_blank"
                 rel="noopener"
-                class="group/site flex items-center gap-3 rounded-xl border border-[#2163f6]/15 bg-gradient-to-br from-[#2163f6]/10 to-transparent p-3 text-sm transition group-data-[collapsible=icon]:hidden hover:border-[#2163f6]/40"
+                class="group/site flex items-center gap-3 rounded-xl border border-[#2563eb]/15 bg-gradient-to-br from-[#2563eb]/10 to-transparent p-3 text-sm transition group-data-[collapsible=icon]:hidden hover:border-[#2563eb]/40"
             >
                 <span
                     class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm dark:bg-background"

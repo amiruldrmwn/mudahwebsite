@@ -10,9 +10,9 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SiteSettingsController;
 use App\Http\Controllers\Admin\ThemeController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\MudahCloudController;
+use App\Http\Controllers\FlazController;
 use App\Http\Controllers\SiteController;
-use App\Http\Middleware\MudahCloudKey;
+use App\Http\Middleware\FlazKey;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Support\Facades\Route;
 
@@ -64,16 +64,16 @@ Route::prefix('admin')->middleware(['auth', 'auth.session'])->group(function () 
 
 require __DIR__.'/settings.php';
 
-// MudahCloud's client area acting for the owner, with the site's key; the sign-in link is signed instead.
-Route::prefix('_mudahcloud')->group(function () {
-    Route::middleware([MudahCloudKey::class, 'throttle:60,1'])->group(function () {
-        Route::get('status', [MudahCloudController::class, 'status']);
-        Route::post('theme', [MudahCloudController::class, 'theme']);
-        Route::post('password', [MudahCloudController::class, 'password']);
-        Route::post('ai-key', [MudahCloudController::class, 'aiKey']);
-        Route::post('login', [MudahCloudController::class, 'login']);
+// Flaz Cloud's client area acting for the owner, with the site's key; the sign-in link is signed instead.
+Route::prefix('_flaz')->group(function () {
+    Route::middleware([FlazKey::class, 'throttle:60,1'])->group(function () {
+        Route::get('status', [FlazController::class, 'status']);
+        Route::post('theme', [FlazController::class, 'theme']);
+        Route::post('password', [FlazController::class, 'password']);
+        Route::post('ai-key', [FlazController::class, 'aiKey']);
+        Route::post('login', [FlazController::class, 'login']);
     });
-    Route::get('enter', [MudahCloudController::class, 'enter'])->middleware('signed')->name('mudahcloud.enter');
+    Route::get('enter', [FlazController::class, 'enter'])->middleware('signed')->name('flaz.enter');
 });
 
 // Public website.

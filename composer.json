@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "mudahcloud/mudah-website",
+    "name": "flazcloud/website-instan",
     "type": "project",
-    "description": "Mudah Website: website builder for business owners, provisioned by MudahCloud.",
+    "description": "Website Instan: website builder for business owners, provisioned by Flaz Cloud.",
     "keywords": [
         "laravel",
         "framework"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds mudahwebsite-hosting-<version>.zip: the site ready to upload to ordinary PHP hosting
+# Builds website-instan-hosting-<version>.zip: the site ready to upload to ordinary PHP hosting
 # (cPanel and the like), with vendor/, the built assets and fonts, setup.php and CARA-INSTAL.md.
 # Needs git, PHP 8.4+, Composer, Node 22 and zip (or python3). Usage: hosting/build.sh [git ref, default HEAD]
 set -euo pipefail
@@ -8,7 +8,7 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 ref="${1:-HEAD}"
 version="$(git -C "$repo" describe --tags --always "$ref")"
 work="$(mktemp -d)"
-out="$repo/dist/mudahwebsite-hosting-$version.zip"
+out="$repo/dist/website-instan-hosting-$version.zip"
 trap 'rm -rf "$work"' EXIT
 
 git -C "$repo" archive "$ref" | tar -x -C "$work"

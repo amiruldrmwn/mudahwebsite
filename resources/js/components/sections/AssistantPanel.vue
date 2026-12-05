@@ -139,7 +139,7 @@ function onKeydown(event: KeyboardEvent): void {
                 v-if="!enabled"
                 class="m-4 rounded-lg border border-dashed p-4 text-sm text-muted-foreground"
             >
-                Asisten AI belum aktif. Isi API key MudahCloud AI di
+                Asisten AI belum aktif. Isi API key Flaz AI di
                 <a
                     :href="siteSettingsUrl"
                     class="font-medium text-primary underline"
@@ -247,7 +247,7 @@ function onKeydown(event: KeyboardEvent): void {
                         </Button>
                     </div>
                     <p class="mt-2 text-xs text-muted-foreground">
-                        Biaya AI dipotong dari kredit AI Anda di MudahCloud.
+                        Biaya AI dipotong dari kredit AI Anda di Flaz Cloud.
                     </p>
                 </form>
             </template>

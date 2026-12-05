@@ -16,7 +16,7 @@ export default defineConfig({
             ],
             refresh: true,
             fonts: [
-                // Same typeface as the MudahCloud dashboard.
+                // Same typeface as the Flaz Cloud dashboard.
                 bunny('Figtree', {
                     weights: [400, 500, 600, 700],
                 }),

@@ -1,6 +1,6 @@
 name: docker
 
-# Builds the image MudahCloud runs on Easypanel and publishes it to GitHub Container Registry:
+# Builds the image Flaz Cloud runs on Easypanel and publishes it to GitHub Container Registry:
 # ghcr.io/<owner>/mc-compro:latest from main, plus a tag per version (v1.2.3).
 on:
   push:

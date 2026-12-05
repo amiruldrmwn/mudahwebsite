@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /**
- * The chat models offered by MudahCloud AI, with what the admin needs to choose one: provider,
+ * The chat models offered by Flaz AI, with what the admin needs to choose one: provider,
  * context size, USD price per million tokens, and reasoning / vision support. The list is
  * public and cached for a few hours.
  */

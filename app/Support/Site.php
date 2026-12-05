@@ -44,7 +44,7 @@ class Site
         'gtm_id' => '',
         'meta_pixel_id' => '',
         'tiktok_pixel_id' => '',
-        // AI assistant on MudahCloud AI. The key is stored encrypted.
+        // AI assistant on Flaz AI. The key is stored encrypted.
         'ai_api_key' => '',
         'ai_model' => '',
         // Set once the owner picks a template, for the dashboard's getting-started steps.

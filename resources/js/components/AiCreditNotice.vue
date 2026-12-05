@@ -4,14 +4,14 @@ import { ExternalLink, Wallet } from '@lucide/vue';
 import { computed } from 'vue';
 
 /**
- * Asisten AI runs on the owner's MudahCloud AI credit: without credit it cannot answer. Shown
+ * Asisten AI runs on the owner's Flaz AI credit: without credit it cannot answer. Shown
  * wherever the AI is set up or used, with the way to top up.
  */
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
 
 const page = usePage();
 const topup = computed(() =>
-    String(page.props.mudahcloudAiUrl ?? 'https://mudahcloud.com/ai'),
+    String(page.props.flazAiUrl ?? 'https://flaz.id/ai'),
 );
 </script>
 
@@ -24,9 +24,9 @@ const topup = computed(() =>
     >
         <Wallet class="mt-0.5 size-4 shrink-0" />
         <div class="min-w-0 flex-1">
-            <p class="font-medium">Asisten AI memakai saldo AI MudahCloud</p>
+            <p class="font-medium">Asisten AI memakai saldo AI Flaz Cloud</p>
             <p class="mt-0.5 opacity-90">
-                Setiap tulisan dari AI memotong saldo AI di akun MudahCloud
+                Setiap tulisan dari AI memotong saldo AI di akun Flaz Cloud
                 Anda. Kalau saldonya habis, AI berhenti menjawab sampai diisi
                 lagi.
             </p>
@@ -35,7 +35,7 @@ const topup = computed(() =>
                 target="_blank"
                 rel="noopener"
                 class="mt-2 inline-flex items-center gap-1 font-semibold underline underline-offset-4"
-                >Isi saldo AI di MudahCloud<ExternalLink class="size-3.5"
+                >Isi saldo AI di Flaz Cloud<ExternalLink class="size-3.5"
             /></a>
         </div>
     </div>
