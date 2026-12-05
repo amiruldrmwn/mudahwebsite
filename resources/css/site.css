@@ -9120,3 +9120,160 @@
 .mobile-menu-full .btn {
     display: flex;
 }
+
+/* Project proof slideshow: one project per slide, neighbours peeking at the sides on wide screens. */
+.proof-track {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+    outline: none;
+}
+
+.proof-track::-webkit-scrollbar {
+    display: none;
+}
+
+.proof-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .proof-slide {
+        flex-basis: min(46rem, 80%);
+        padding: 1rem;
+    }
+}
+
+.proof-photos {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.proof-photos[style*='--n: 1'] {
+    max-width: 50%;
+    margin-inline: auto;
+}
+
+.proof-photo {
+    display: block;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 0.6);
+    cursor: zoom-in;
+}
+
+.proof-photo img {
+    display: block;
+    aspect-ratio: 1;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.proof-photo:hover img {
+    transform: scale(1.03);
+}
+
+.proof-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 0.25rem 0.15rem;
+}
+
+.proof-title {
+    font-family: var(--font-head);
+    @apply text-base font-bold sm:text-lg;
+}
+
+.proof-video-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--on-brand);
+    @apply px-4 py-2 text-sm font-semibold;
+}
+
+.proof-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.proof-count b {
+    color: var(--ink);
+}
+
+.proof-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.proof-arrow:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+}
+
+.proof-dialog {
+    max-width: min(94vw, 64rem);
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.proof-dialog::backdrop {
+    background: rgb(0 0 0 / 0.85);
+}
+
+.proof-dialog-body {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.proof-dialog-body > * {
+    flex: 0 0 auto;
+    max-height: 86vh;
+    max-width: 100%;
+    border-radius: 0.5rem;
+    scroll-snap-align: center;
+    background: #000;
+}
+
+.proof-close {
+    position: absolute;
+    top: -2.75rem;
+    right: 0;
+    color: #fff;
+}
+
+/* Phone videos are portrait: reserve that shape so the dialog doesn't jump while they load. */
+.proof-dialog-body video {
+    height: min(80vh, 44rem);
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+}

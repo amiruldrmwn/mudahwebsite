@@ -54,6 +54,22 @@ class PagesTest extends TestCase
         $this->get('/')->assertOk()->assertSee('kontraktor-card', false)->assertSee('15+')->assertSee('3 bln')->assertSee('Garansi pemeliharaan');
     }
 
+    public function test_the_proof_slideshow_shows_projects_with_photos_and_only_video_files()
+    {
+        $page = Page::query()->where('is_home', true)->firstOrFail();
+        $page->update(['sections' => [SectionTypes::clean(['type' => 'proof', 'data' => ['title' => 'Bukti proyek', 'items' => [
+            ['title' => 'Renovasi Rumah', 'place' => 'Cipayung, Depok', 'client' => 'Ibu Fina', 'image' => 'media/spk.webp', 'image2' => 'media/serah.webp', 'videos' => "/storage/video/a.mp4\njavascript:alert(1)"],
+            ['title' => 'Tanpa foto', 'place' => 'Beji'],
+        ]]])]]);
+
+        $this->get('/')->assertOk()
+            ->assertSee('Ibu Fina · Cipayung, Depok')
+            ->assertSee('Tonton video')
+            ->assertSee('\/storage\/video\/a.mp4', false)
+            ->assertDontSee('javascript:alert', false)
+            ->assertDontSee('Tanpa foto');
+    }
+
     public function test_the_instagram_section_embeds_the_profile_from_the_site_settings()
     {
         $page = Page::query()->where('is_home', true)->firstOrFail();

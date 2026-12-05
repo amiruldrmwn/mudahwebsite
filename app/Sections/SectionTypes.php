@@ -288,6 +288,22 @@ class SectionTypes
                     'profile_url' => ['type' => 'url', 'label' => 'Link profil Instagram (kosong = dari Pengaturan Situs)', 'max' => 255],
                 ],
             ],
+            'proof' => [
+                'label' => 'Slideshow Bukti Proyek',
+                'description' => 'Foto tanda tangan kontrak dan serah terima per proyek, bisa digeser, dengan video bila ada.',
+                'fields' => [
+                    'title' => ['type' => 'text', 'label' => 'Judul', 'max' => 150],
+                    'subtitle' => ['type' => 'textarea', 'label' => 'Subjudul', 'max' => 300],
+                    'items' => ['type' => 'items', 'label' => 'Proyek', 'max_items' => 40, 'fields' => [
+                        'title' => ['type' => 'text', 'label' => 'Nama proyek (mis. Renovasi Rumah)', 'max' => 100, 'required' => true],
+                        'place' => ['type' => 'text', 'label' => 'Lokasi (mis. Cipayung, Depok)', 'max' => 100],
+                        'client' => ['type' => 'text', 'label' => 'Klien (opsional, mis. Bapak Nur)', 'max' => 80],
+                        'image' => ['type' => 'image', 'label' => 'Foto 1 (mis. tanda tangan SPK)'],
+                        'image2' => ['type' => 'image', 'label' => 'Foto 2 (mis. serah terima)'],
+                        'videos' => ['type' => 'textarea', 'label' => 'Link video MP4, satu per baris (opsional)', 'max' => 1000],
+                    ]],
+                ],
+            ],
             'faq' => [
                 'label' => 'Tanya Jawab (FAQ)',
                 'description' => 'Pertanyaan yang sering diajukan beserta jawabannya.',
