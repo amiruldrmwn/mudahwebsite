@@ -333,6 +333,18 @@ class BlogTest extends TestCase
         $this->assertStringContainsString('/storage/'.$new.'"', $post->fresh()->body);
     }
 
+    public function test_the_blog_list_can_be_searched()
+    {
+        $this->makePost(['title' => 'Renovasi Atap Rumah Lama', 'category' => 'Tips', 'body' => '<p>Rangka kayu yang lapuk.</p>']);
+        $this->makePost(['title' => 'Kontraktor di Bekasi', 'category' => 'Area', 'body' => '<p>Rumah subsidi di Tambun.</p>']);
+
+        $this->get('/blog')->assertOk()->assertSee('name="cari"', false);
+        $this->get('/blog?cari=atap')->assertOk()->assertSee('Renovasi Atap Rumah Lama')->assertDontSee('Kontraktor di Bekasi')
+            ->assertSee('Hasil pencarian')->assertSee('noindex', false);
+        $this->get('/blog?cari=tambun')->assertOk()->assertSee('Kontraktor di Bekasi')->assertDontSee('Renovasi Atap Rumah Lama');
+        $this->get('/blog?cari=atap&kategori=Area')->assertOk()->assertSee('Tidak ada tulisan yang cocok');
+    }
+
     public function test_template_demos_show_sample_posts_for_their_kind_of_business()
     {
         config(['compro.demo' => true]);

@@ -31,10 +31,14 @@ class BlogController extends Controller
     public function index(Request $request, Site $site): View|Response
     {
         $category = trim((string) $request->query('kategori'));
+        // Words searched in the title, summary and text of the posts.
+        $search = trim(mb_substr((string) $request->query('cari'), 0, 100));
 
         if ($theme = $this->demoTheme($request)) {
             $all = SamplePosts::for($theme);
-            $shown = $all->when($category !== '', fn (Collection $posts) => $posts->where('category', $category))->values();
+            $shown = $all->when($category !== '', fn (Collection $posts) => $posts->where('category', $category))
+                ->when($search !== '', fn (Collection $posts) => $posts->filter(fn (Post $p) => mb_stripos($p->title.' '.$p->excerpt.' '.strip_tags((string) $p->body), $search) !== false))
+                ->values();
 
             return SampleSite::response(view('site.blog.index', [
                 ...SampleSite::viewData($site, $theme),
@@ -42,12 +46,17 @@ class BlogController extends Controller
                 'posts' => new LengthAwarePaginator($shown, $shown->count(), self::PER_PAGE, 1, ['path' => route('blog.index')]),
                 'blogTitle' => self::blogTitle($site),
                 'category' => $category,
+                'search' => $search,
                 'categories' => $all->pluck('category')->unique()->values()->all(),
             ])->render(), 'tema', $theme);
         }
 
         $posts = Post::query()->published()
             ->when($category !== '', fn (Builder $q) => $q->where('category', $category))
+            ->when($search !== '', function (Builder $q) use ($search) {
+                $like = '%'.$search.'%';
+                $q->where(fn (Builder $w) => $w->where('title', 'like', $like)->orWhere('excerpt', 'like', $like)->orWhere('body', 'like', $like));
+            })
             ->latestFirst()
             ->paginate(self::PER_PAGE)->withQueryString();
 
@@ -60,6 +69,7 @@ class BlogController extends Controller
             'posts' => $posts,
             'blogTitle' => $title,
             'category' => $category,
+            'search' => $search,
             'categories' => Post::categories(liveOnly: true),
         ]);
     }
